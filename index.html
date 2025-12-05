@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generador de Informes - Proceso Local</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-file-alt"></i>
+                <h1>Generador de Informes</h1>
+            </div>
+            <div class="status-badge" id="appStatus">
+                <i class="fas fa-wifi-slash"></i> Modo Local
+            </div>
+        </header>
+
+        <main>
+            <section class="upload-section">
+                <div class="drop-zone" id="dropZone">
+                    <i class="fas fa-cloud-upload-alt fa-3x"></i>
+                    <h2>Cargar Datos Locales</h2>
+                    <p>Arrastra archivos aquí o haz clic para seleccionar</p>
+                    <input type="file" id="fileInput" multiple accept=".json,.csv,.xlsx">
+                    <button class="btn btn-primary" onclick="document.getElementById('fileInput').click()">
+                        Seleccionar Archivos
+                    </button>
+                    <p class="hint">Soporta JSON, CSV, Excel</p>
+                </div>
+            </section>
+
+            <section class="processing-section" id="processingSection" style="display: none;">
+                <h2>Procesando Informes...</h2>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressBar"></div>
+                </div>
+                <p id="statusText">Iniciando...</p>
+            </section>
+
+            <section class="results-section" id="resultsSection" style="display: none;">
+                <div class="results-header">
+                    <h2>Resultados Generados</h2>
+                    <div class="actions">
+                        <button class="btn btn-secondary" onclick="resetApp()">
+                            <i class="fas fa-redo"></i> Nuevo Proceso
+                        </button>
+                        <button class="btn btn-success" onclick="downloadReport()">
+                            <i class="fas fa-download"></i> Descargar Informe
+                        </button>
+                    </div>
+                </div>
+                <div class="data-preview" id="dataPreview">
+                    <!-- Data will be populated here -->
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>Sistema de Informes Independiente &copy; 2025</p>
+        </footer>
+    </div>
+
+    <!-- Chart.js for visualizations -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- SheetJS for Excel processing -->
+    <script src="https://cdn.sheetjs.com/xlsx-0.20.0/package/dist/xlsx.full.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
